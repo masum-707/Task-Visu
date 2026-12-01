@@ -6,7 +6,6 @@ import { AuthService } from '../../services/auth-service/auth-service';
 describe('TaskComponent', () => {
   let component: TaskComponent;
   let fixture: ComponentFixture<TaskComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TaskComponent],

@@ -1,4 +1,17 @@
-<div style="justify-items: center">
-  <p>dashboard-component works!</p>
-  <h1>TaskVisu Dashboard Successfully Display</h1>
+ <h1 style="justify-self: center;margin-bottom:80px ;">TaskVisu Dasboard</h1>
+<div class="dashboard-cards">
+  <div>
+  <h2 style="margin-left:150px ;">Task Details</h2>
+  <div class="cards-list">
+    <app-card-component header="All Task" [value]="allTasks()" />
+    <app-card-component header="Active Task" [value]="activeTasks()" />
+    <app-card-component header="OverDue Task" [value]="overDueTask()" />
+    <app-card-component header="Team Tasks" [value]="teamTask()" />
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <h2>Tasks Overview</h2>
+    <app-pie-chart [chartData]="taskData()" />
+  </div>
 </div>

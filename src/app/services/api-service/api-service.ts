@@ -24,6 +24,17 @@ export class ApiService {
     }
   }
 
+  async getTaskOverview() {
+    const response = await firstValueFrom(
+      this.apiService.get(
+        `${config.baseURL}task-visu/overview?current_date=2026-12-01&responsible_id=74&start_date=2026-12-01&end_date=2026-12-31`,
+        { headers: this.headers },
+      ),
+    );
+    // console.log(response);
+    return response;
+  }
+
   async getTaskService(
     page: number,
     id = '',
