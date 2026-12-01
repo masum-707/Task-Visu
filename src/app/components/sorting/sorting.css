@@ -1,4 +1,12 @@
+:host {
+  position: fixed;
+  z-index: 1000;
+}
+
 .card {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -13,18 +21,16 @@
   font-family: sans-serif;
 }
 
-.card input[type="text"] {
+.card app-searchbar-component {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
-  padding: 8px 10px;
-  font-size: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  outline: none;
+  min-width: 0;
 }
 
-.card input[type="text"]:focus {
-  border-color: #081221;
+.card .sort-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .card button {
@@ -38,17 +44,17 @@
   cursor: pointer;
 }
 
-.card label[for="sort"] div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 .card button:hover {
   background-color: #e2e8f0;
 }
 
 .card button:focus {
   background-color: #0c182c;
+  color: #ffffff;
+}
+
+.card button.applied-sort {
+  background-color: #091024;
+  border-color: #020407;
   color: #ffffff;
 }

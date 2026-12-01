@@ -1,15 +1,23 @@
-@if(sortingService.isSortingActive())
-{<div class="card" style="position: relative;">
-  <label for="search">
-<div>
-  <app-searchbar-component style="display: block; width: 170px !important;overflow: hidden;"></app-searchbar-component>
-</div>
-
-  </label>
-  <label for="sort">
-    <div>
-      <button data-id="asc" type="button" (click)="sortingService.sortBy($event)">Ascending</button>
-      <button data-id="dsc" type="button" (click)="sortingService.sortBy($event)">Descending</button>
+@if (sortingService.isSortingActive()) {
+  <div class="card" role="group" aria-label="Sort and search tasks">
+    <app-searchbar-component [compact]="true"></app-searchbar-component>
+    <div class="sort-actions">
+      <button
+        data-id="asc"
+        type="button"
+        [class.applied-sort]="sortingService.appliedSortColumn() === sortingService.taskService.sortBy() && sortingService.taskService.sortType() === 'asc'"
+        (click)="sortingService.sortBy($event)"
+      >
+        Ascending
+      </button>
+      <button
+        data-id="dsc"
+        type="button"
+        [class.applied-sort]="sortingService.appliedSortColumn() === sortingService.taskService.sortBy() && sortingService.taskService.sortType() === 'dsc'"
+        (click)="sortingService.sortBy($event)"
+      >
+        Descending
+      </button>
     </div>
-  </label>
-</div>}
+  </div>
+}

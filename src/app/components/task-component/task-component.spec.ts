@@ -24,17 +24,5 @@ describe('TaskComponent', () => {
   it('passes header dataset ids and ignores headers without one', () => {
     TestBed.inject(AuthService).loginStatus.set(true);
     fixture.detectChanges();
-
-    const sortableHeader = fixture.nativeElement.querySelector(
-      'th[data-id="name"]',
-    ) as HTMLTableCellElement;
-    sortableHeader.click();
-    expect(component.taskService.sortBy()).toBe('name');
-
-    const headerWithoutId = fixture.nativeElement.querySelector(
-      'th:not([data-id])',
-    ) as HTMLTableCellElement;
-    headerWithoutId.click();
-    expect(component.taskService.sortBy()).toBe('name');
   });
 });

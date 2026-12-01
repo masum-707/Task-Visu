@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Debounce } from '../../utilities/debounce';
 import { TaskService } from '../../services/task-service/task-service';
 
@@ -9,6 +9,8 @@ import { TaskService } from '../../services/task-service/task-service';
   styleUrl: './search-bar.css',
 })
 export class SearchBar {
+  @Input() compact = false;
+
   taskService = inject(TaskService);
   debounceSearch = new Debounce();
 

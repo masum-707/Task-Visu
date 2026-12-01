@@ -6,19 +6,22 @@
         <button (click)="taskService.refresh()">Refresh</button>
       </div>
 
-      <app-sorting style="display: flex;position: relative;" ></app-sorting>
+      <app-sorting
+        [style.left.px]="sortingService.dialogPosition().left"
+        [style.top.px]="sortingService.dialogPosition().top"
+      ></app-sorting>
 
       <table class="table">
         <thead (click)="handleHeaderClick($event)">
           <th>Active</th>
-          <th data-id="custom_id">Task Id</th>
-          <th data-id="name">Task name</th>
-          <th data-id="description_plain">Description</th>
-          <th data-id="responsible.name">Responsible</th>
-          <th data-id="creator.name">Creator</th>
-          <th data-id="task_priority">Priority</th>
-          <th data-id="end">End Date</th>
-          <th data-id="completion">Progress</th>
+          <th data-id="custom_id" [class.sorted-column]="isSortedColumn('custom_id')">Task Id</th>
+          <th data-id="name" [class.sorted-column]="isSortedColumn('name')">Task name</th>
+          <th data-id="description_plain" [class.sorted-column]="isSortedColumn('description_plain')">Description</th>
+          <th data-id="responsible.name" [class.sorted-column]="isSortedColumn('responsible.name')">Responsible</th>
+          <th data-id="creator.name" [class.sorted-column]="isSortedColumn('creator.name')">Creator</th>
+          <th data-id="task_priority" [class.sorted-column]="isSortedColumn('task_priority')">Priority</th>
+          <th data-id="end" [class.sorted-column]="isSortedColumn('end')">End Date</th>
+          <th data-id="completion" [class.sorted-column]="isSortedColumn('completion')">Progress</th>
           <th>OverDue</th>
           <th>Action</th>
         </thead>
@@ -35,7 +38,7 @@
               <td>{{ task.displayEnd }}</td>
               <td>{{ task.progressLabel }}%</td>
               <td>{{ task.isOverdue ? 'YES' : 'NO' }}</td>
-              <td><button class="delete-btn">Delete</button></td>
+              <td><button class="delete-btn" style="background-color: rgb(190, 40, 40);color: white;font-weight: 700;padding: 5px;">Delete</button></td>
             </tr>
           } @empty {
             <h1 style="justify-self: center">No Task</h1>

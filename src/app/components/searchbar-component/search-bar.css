@@ -29,3 +29,20 @@
   padding: 0;
   font-size: 14px;
 }
+
+.search.compact {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.search.compact input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search.compact button {
+  flex: none;
+}

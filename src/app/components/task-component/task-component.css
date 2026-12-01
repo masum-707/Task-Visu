@@ -46,6 +46,11 @@ td {
     text-overflow: ellipsis
 }
 
+.table th.sorted-column {
+    background-color: #040d1a;
+    color:white;
+}
+
 tr {
     height: 50px;
     cursor: pointer;

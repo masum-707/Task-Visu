@@ -7,14 +7,28 @@ import { TaskService } from '../task-service/task-service';
 export class SortingService {
   taskService = inject(TaskService);
   isSortingActive = signal(false);
+  dialogPosition = signal({ left: 0, top: 0 });
+  appliedSortColumn = signal<string | null>(null);
 
-  openSortingDialog(datasetId: string): void {
-    this.taskService.sortBy.set(datasetId);
-    console.log('table head clicked:', datasetId);
-    this.sorting();
-    // console.log(`after calling sort`,this.taskService.sortBy)
-    this.isSortingActive.update((active) => !active);
+  closeSortingDialog(): void {
+    this.isSortingActive.set(false);
   }
+
+  openSortingDialog(datasetId: string, headerBounds: DOMRect): void {
+    const wasOpenForHeader = this.isSortingActive() && this.taskService.sortBy() === datasetId;
+    this.taskService.sortBy.set(datasetId);
+    const panelWidth = 200;
+    const panelHeight = 180;
+    const left = Math.max(0, Math.min(headerBounds.left, window.innerWidth - panelWidth));
+    const top =
+      headerBounds.bottom + panelHeight <= window.innerHeight
+        ? headerBounds.bottom
+        : Math.max(0, headerBounds.top - panelHeight);
+
+    this.dialogPosition.set({ left, top });
+    this.isSortingActive.set(!wasOpenForHeader);
+  }
+
   sortBy(event: Event) {
     event.preventDefault();
     const target = event.target;
@@ -25,15 +39,18 @@ export class SortingService {
 
     const datasetId = target.closest<HTMLButtonElement>('button[data-id]')?.dataset['id'];
 
-    if (datasetId && this.taskService.sortType() != datasetId) {
-      // console.log(`dataset value`, datasetId);
-      // console.log(`sortType signal value`, this.taskService.sortType());
+    const column = this.taskService.sortBy();
+    if (
+      datasetId &&
+      column &&
+      (this.taskService.sortType() !== datasetId || this.appliedSortColumn() !== column)
+    ) {
       this.taskService.sortType.set(datasetId);
+      this.appliedSortColumn.set(column);
       this.sorting();
     }
-    //     console.log(`dataset value`, datasetId);
-    // console.log(`sortType signal value`, this.taskService.sortType());
   }
+
   sorting() {
     this.taskService.getTask(
       this.taskService.page(),
