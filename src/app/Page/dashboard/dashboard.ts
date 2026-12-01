@@ -3,12 +3,13 @@ import { CardComponent } from '../../components/card-component/card-component';
 import { Chart, ChartData, registerables } from 'chart.js';
 import { ApiService } from '../../services/api-service/api-service';
 import { PieChart } from '../../components/charts/pie-chart/pie-chart';
+import { FormsModule } from '@angular/forms';
 
 Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CardComponent, PieChart],
+  imports: [CardComponent, PieChart, FormsModule],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -18,15 +19,29 @@ export class Dashboard {
   overDueTask = signal<number>(0);
   activeTasks = signal<number>(0);
   teamTask = signal<number>(0);
+  start = signal<string>('');
+  end = signal<string>('');
 
   constructor() {
     this.apiService.getTaskOverview().then((overview: any) => {
-      console.log(overview);
+      // console.log(overview);
       this.allTasks.update((value) => (value = overview.allTasks));
       this.overDueTask.update((value) => (value = overview.overDueTasks));
       this.activeTasks.update((value) => (value = overview.ongoingTasks));
       this.teamTask.update((value) => (value = overview.teamTasks.length));
     });
+  }
+
+  handleOverview() {
+    this.apiService.getTaskOverview(this.start(), this.end()).then((overview: any) => {
+      // console.log(overview);
+      this.allTasks.update((value) => (value = overview.allTasks));
+      this.overDueTask.update((value) => (value = overview.overDueTasks));
+      this.activeTasks.update((value) => (value = overview.ongoingTasks));
+      this.teamTask.update((value) => (value = overview.teamTasks.length));
+    });
+    // console.log('start date', this.start());
+    // console.log('end date', this.end());
   }
 
   taskData = computed<ChartData<'pie', number[], string>>(() => ({

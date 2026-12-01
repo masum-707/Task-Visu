@@ -1,4 +1,11 @@
  <h1 style="justify-self: center;margin-bottom:80px ;">TaskVisu Dasboard</h1>
+ <div style="margin-left:250px ;">
+  <label for="">Start date </label>
+  <input type="date" [(ngModel)]="start">
+  <label for=""> End date</label>
+  <input type="date"[(ngModel)]= "end">
+  <button (click)="handleOverview()" style="margin-left:10px; padding: 5px; width: 60px;border-radius: 8px;background: #1d05d8;color: white;"> go</button>
+ </div>
 <div class="dashboard-cards">
   <div>
   <h2 style="margin-left:150px ;">Task Details</h2>

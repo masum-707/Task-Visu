@@ -14,6 +14,17 @@ export class ApiService {
   headers = new HttpHeaders({
     Authorization: `Bearer ${this.authService.token}`,
   });
+  private now = new Date();
+
+  current = this.now.toLocaleDateString('en-GB').replace(/\//g, '-');
+
+  startDate = new Date(this.now.getFullYear(), this.now.getMonth(), 1)
+    .toLocaleDateString('en-GB')
+    .replace(/\//g, '-');
+
+  endDate = new Date(this.now.getFullYear(), this.now.getMonth() + 1, 0)
+    .toLocaleDateString('en-GB')
+    .replace(/\//g, '-'); // "31-12-2026"
 
   async loginService(data: any): Promise<any> {
     try {
@@ -24,10 +35,10 @@ export class ApiService {
     }
   }
 
-  async getTaskOverview() {
+  async getTaskOverview(startDate = this.startDate, endDate = this.endDate) {
     const response = await firstValueFrom(
       this.apiService.get(
-        `${config.baseURL}task-visu/overview?current_date=2026-12-01&responsible_id=74&start_date=2026-12-01&end_date=2026-12-31`,
+        `${config.baseURL}task-visu/overview?current_date=${this.current}&responsible_id=${this.authService.userInfo.id}&start_date=${startDate}&end_date=${endDate}`,
         { headers: this.headers },
       ),
     );
