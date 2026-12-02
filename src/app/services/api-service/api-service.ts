@@ -16,15 +16,11 @@ export class ApiService {
   });
   private now = new Date();
 
-  current = this.now.toLocaleDateString('en-GB').replace(/\//g, '-');
-
-  startDate = new Date(this.now.getFullYear(), this.now.getMonth(), 1)
-    .toLocaleDateString('en-GB')
-    .replace(/\//g, '-');
-
-  endDate = new Date(this.now.getFullYear(), this.now.getMonth() + 1, 0)
-    .toLocaleDateString('en-GB')
-    .replace(/\//g, '-'); // "31-12-2026"
+  current = this.now.toLocaleDateString('en-CA');
+  startDate = new Date(this.now.getFullYear(), this.now.getMonth(), 1).toLocaleDateString('en-CA');
+  endDate = new Date(this.now.getFullYear(), this.now.getMonth() + 1, 0).toLocaleDateString(
+    'en-CA',
+  );
 
   async loginService(data: any): Promise<any> {
     try {
