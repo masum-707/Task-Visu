@@ -4,6 +4,7 @@ import { Chart, ChartData, registerables } from 'chart.js';
 import { ApiService } from '../../services/api-service/api-service';
 import { PieChart } from '../../components/charts/pie-chart/pie-chart';
 import { FormsModule } from '@angular/forms';
+import { Sidebar } from '../../services/sidebar-service/sidebar';
 
 Chart.register(...registerables);
 
@@ -15,6 +16,7 @@ Chart.register(...registerables);
 })
 export class Dashboard {
   apiService = inject(ApiService);
+  sidebarService = inject(Sidebar);
   allTasks = signal<number>(0);
   overDueTask = signal<number>(0);
   activeTasks = signal<number>(0);
