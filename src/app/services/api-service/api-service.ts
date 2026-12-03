@@ -11,9 +11,11 @@ import { AuthService } from '../auth-service/auth-service';
 export class ApiService {
   apiService = inject(HttpClient);
   authService = inject(AuthService);
-  headers = new HttpHeaders({
-    Authorization: `Bearer ${this.authService.token}`,
-  });
+  get headers(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: `Bearer ${this.authService.token}`,
+    });
+  }
   private now = new Date();
 
   current = this.now.toLocaleDateString('en-CA');

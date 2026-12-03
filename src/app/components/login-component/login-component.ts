@@ -36,8 +36,7 @@ export class LoginComponent {
         throw new Error('Incorrect username or password');
       }
       this.login.reset();
-      this.authService.localStorage.setInfoToLocalStorage(data.user, data.token);
-      this.authService.loginStatus.set(true);
+      this.authService.setSession(data.user, data.token);
       this.errorMessage.set('');
       this.router.navigate(['/dashboard']);
     } catch (e: any) {
