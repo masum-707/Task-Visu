@@ -50,10 +50,17 @@ export class TaskForm {
     try {
       if (this.taskService.task().id ?? false) {
         const updateTask = Object.fromEntries(
-          Object.entries(this.taskForm.value).filter(
-            ([key, value]) => (this.taskService.existingTaskById as any)[key] !== value,
-          ),
+          Object.entries(this.taskForm.controls)
+            .filter(([, control]) => control.dirty)
+            .map(([key, control]) => [key, control.value]),
         );
+        if (Object.keys(updateTask).length === 0) {
+          this.formService.formStatus.set(false);
+          this.taskForm.reset();
+          this.taskService.existingTaskById.set({});
+          return;
+        }
+
         await this.apiService.updateExistingTask(this.taskService.task().id as number, updateTask);
         this.formService.formStatus.set(false);
         this.taskForm.reset();
