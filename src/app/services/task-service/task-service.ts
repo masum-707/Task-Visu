@@ -4,12 +4,14 @@ import { ApiService } from '../api-service/api-service';
 import { FormService } from '../form-service/form';
 import { Router } from '@angular/router';
 import { LocalStorage } from '../localStorage-service/local-storage';
+import { ConfirmService } from '../confirm-service/confirm-service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
   formService = inject(FormService);
+  confirm = inject(ConfirmService);
   router = inject(Router);
   existingTaskById = signal<any>({});
 
@@ -62,7 +64,7 @@ export class TaskService {
     }
   }
 
-  handleTaskAction(event: any) {
+  async handleTaskAction(event: any) {
     event.preventDefault();
     const row: any = (event.target as HTMLElement).closest(`tr`);
     const index = row.sectionRowIndex;
@@ -73,11 +75,12 @@ export class TaskService {
 
     const deleteBtn = (event.target as HTMLElement).closest('.delete-btn');
     if (deleteBtn) {
-      if (confirm('Are you sure you want\nto Delete this task')) {
-        const row = deleteBtn.closest('tr');
-        this.deleteTask(taskId);
-        row?.remove();
-      }
+      const confirmed = await this.confirm.ask('Are you sure you want to delete this task?');
+       if (confirmed) {
+         this.deleteTask(taskId);
+         const row = deleteBtn.closest('tr');
+         row?.remove();
+       }
       return;
     }
     this.updateTask(taskId);

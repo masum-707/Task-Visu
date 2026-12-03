@@ -1,0 +1,7 @@
+<dialog #dialog (cancel)="onCancel($event)" class="dialog-card">
+  <p>{{ confirmService.message() }}</p>
+  <div class="actions">
+    <button (click)="confirmService.respond(false)" class="cancel">Cancel</button>
+    <button (click)="confirmService.respond(true)" class="confirm">Confirm</button>
+  </div>
+</dialog>

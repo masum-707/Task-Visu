@@ -2,12 +2,13 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LoginComponent } from './components/login-component/login-component';
 import { NavbarComponent } from './components/navbar-component/navbar-component';
+import { ConfirmDialogComponent } from './components/confirm-component/confirm-dialog-component';
 import { TaskComponent } from './components/task-component/task-component';
 import { TaskForm } from './components/task-form/task-form';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoginComponent, NavbarComponent, TaskComponent, TaskForm],
+  imports: [RouterOutlet, NavbarComponent, TaskForm, ConfirmDialogComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

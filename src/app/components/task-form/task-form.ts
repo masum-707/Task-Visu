@@ -5,6 +5,7 @@ import { FormService } from '../../services/form-service/form';
 import { Router } from '@angular/router';
 import { ApiService } from '../../services/api-service/api-service';
 import { TaskService } from '../../services/task-service/task-service';
+import { ConfirmService } from '../../services/confirm-service/confirm-service';
 
 @Component({
   selector: 'app-task-form',
@@ -14,6 +15,7 @@ import { TaskService } from '../../services/task-service/task-service';
 })
 export class TaskForm {
   formService = inject(FormService);
+  confirm = inject(ConfirmService);
   router = inject(Router);
   apiService = inject(ApiService);
   taskService = inject(TaskService);
@@ -41,6 +43,7 @@ export class TaskForm {
   );
 
   async onSubmit() {
+    const confirmed = await this.confirm.ask('Are you sure you want to submited?');
     this.taskForm.markAllAsTouched();
     if (this.taskForm.invalid) {
       // console.log('validity failed');
