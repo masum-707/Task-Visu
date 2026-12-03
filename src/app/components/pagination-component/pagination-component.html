@@ -4,7 +4,7 @@
   </div>
   <div class="paginationBtn">
     <button (click)="previous()" [disabled]="task.page() <= 1">Prev</button>
-    <button (click)="next()" [disabled]="maxPage() < this.task.page() || maxPage() <= 1">
+    <button (click)="next()" [disabled]="maxPage() <= this.task.page() || maxPage() <= 1">
       Next
     </button>
   </div>

@@ -43,7 +43,6 @@ export class TaskForm {
   );
 
   async onSubmit() {
-    const confirmed = await this.confirm.ask('Are you sure you want to submited?');
     this.taskForm.markAllAsTouched();
     if (this.taskForm.invalid) {
       // console.log('validity failed');
@@ -51,6 +50,8 @@ export class TaskForm {
     }
 
     try {
+      const confirmed = await this.confirm.ask('Are you sure you want to submited?');
+      if (!confirmed) return;
       if (this.taskService.task().id ?? false) {
         const updateTask = Object.fromEntries(
           Object.entries(this.taskForm.controls)
@@ -95,7 +96,9 @@ export class TaskForm {
     });
   }
 
-  onCancel() {
+  async onCancel() {
+    const confirmed = await this.confirm.ask('Are you sure you want to cancel?');
+    if (!confirmed) return;
     this.formService.formStatus.set(false);
     this.taskForm.reset();
     // this.router.navigate(['/tasks']);
