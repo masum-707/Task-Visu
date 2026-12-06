@@ -66,7 +66,7 @@ export class ApiService {
 
       return response;
     } catch (e) {
-      console.log(`Failed to get task`);
+      // console.log(`Failed to get task`);
       // throw new Error('Failed ,task not avaiable');
       return of([]);
     }
@@ -81,7 +81,7 @@ export class ApiService {
       );
       return response;
     } catch (e) {
-      console.log(`failed to create new task`, e);
+      // console.log(`failed to create new task`, e);
       throw e;
     }
   }
